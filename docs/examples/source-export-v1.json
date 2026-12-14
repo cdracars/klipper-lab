@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "snapshots": [
+    {
+      "source_id": "fictional-workshop",
+      "repository_url": "https://forge.example.invalid/workshop/fictional-printer",
+      "revision": "0123456789abcdef0123456789abcdef01234567",
+      "files": [
+        {
+          "path": "notes/invented-example.txt",
+          "license_spdx": "MIT",
+          "text": "This note was invented to illustrate the export format.\nIt contains no printer settings or source code.\n"
+        }
+      ]
+    }
+  ]
+}
