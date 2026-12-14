@@ -26,6 +26,12 @@ class VerdictChecks(unittest.TestCase):
         self.assertTrue(result['format_valid'])
         self.assertNotIn('passed', result)
 
+    def test_selected_case_set_controls_scoring(self):
+        answer = {'results': [{'id': 'new-case', 'verdict': 'bug'}]}
+        result = score(answer, {'new-case': 'bug'})
+        self.assertEqual((result['passed'], result['total']), (1, 1))
+        self.assertFalse(score(answer)['format_valid'])
+
 
 if __name__ == '__main__':
     unittest.main()

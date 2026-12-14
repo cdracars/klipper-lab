@@ -1,0 +1,51 @@
+{
+  "status": "pending_backfill",
+  "origin_project": "klipper-lab experiment/local-review-pilot",
+  "recorded_at": "2026-12-14",
+  "task": "Blinded review of a private user-supplied Klipper macro excerpt",
+  "model": {
+    "name": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "quantization": "Q4_K_M"
+  },
+  "runtime_profile": {
+    "hardware": "desktop-rx7600, CPU-only profile",
+    "requested_settings": {
+      "threads": 2,
+      "gpu_layers": 0,
+      "context": 8192,
+      "max_tokens": 512,
+      "temperature": 0,
+      "seed": 7
+    },
+    "observed_settings": {
+      "model_request_seconds": 111.30180130002555,
+      "total_seconds": 118.4283539999742,
+      "prompt_tokens": 627,
+      "completion_tokens": 345,
+      "cleanup_active_processes": 0
+    }
+  },
+  "outcome": "Mixed. Local transport completed; manual verification found false positives and a partly correct defect observation with an unsuitable repair.",
+  "acceptance_checks": [
+    "Original config hash unchanged.",
+    "Focused template render reproduced the branch defect.",
+    "Private scratch change corrected the target while preserving the other supported branch.",
+    "Nanite CLI retained and confirmed recall of the attempt outcome."
+  ],
+  "evidence": [
+    {
+      "original_path_or_url": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-user-printer-cube-review\\review.local.md",
+      "sha256": "1ef5407913cf9e41729e4ef9c8960966ee010116206fa2886656c039b4fafba0",
+      "reuse_terms": "Private user input and detailed findings remain local; this is an owner-authored aggregate handoff."
+    }
+  ],
+  "limitations": [
+    "Controller prepared and graded using hosted Codex. Model inference was local.",
+    "Only the focused macro excerpt was shown to the model. No claim about its coverage of the whole file.",
+    "Offline sandboxed renderer and parser checks, not firmware startup, include resolution or physical safety.",
+    "Exposed development case, not held-out evaluation."
+  ],
+  "decision_and_remaining_question": "Do not qualify this model as an autonomous Klipper reviewer. Require executable verification of diagnoses and repairs.",
+  "catalog_followup": "Reconcile this scoped handoff into model-testing-ground sources/experiments, MODEL-GUIDE and NEXT while preserving the unrelated dirty checkout."
+}

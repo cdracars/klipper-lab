@@ -30,7 +30,16 @@ tests passed at this checkpoint. Parser and renderer predicates against the
 supplied file intentionally reported unresolved conditions; those are findings,
 not a claim that the whole config passed.
 
+After this frozen run, the scoring helper was checked against a custom case set
+and adjusted so malformed open-ended responses cannot receive a misleading
+five-case correctness score. Eight ordinary tests pass at the final source
+checkpoint. The completed inference was not rerun for this reporting change.
+
 Nanite's structured-memory CLI retained and recalled the attempt outcome through
 WSL. The original file hash still matched afterward. The local model's owned
 process tree ended with zero active processes. Full firmware validation requires
 the included files and actual version; no printer settings were changed.
+
+The aggregate catalog handoff is `user-config-review-catalog-handoff.json`.
+Reconciliation into model-testing-ground remains pending alongside the initial
+pilot handoff. Detailed private evidence remains at its original local paths.

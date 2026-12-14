@@ -46,15 +46,15 @@ def score(answer, expected=None):
         return {'format_valid': isinstance(answer, dict), 'scope': 'Open-ended review; no automatic correctness grade'}
     rows = answer.get('results', []) if isinstance(answer, dict) else []
     if not isinstance(rows, list):
-        return {'format_valid': False, 'passed': 0, 'total': len(EXPECTED)}
+        return {'format_valid': False, 'passed': 0, 'total': len(expected)}
     ids = [row.get('id') for row in rows if isinstance(row, dict)]
-    valid = (len(ids) == len(EXPECTED) and all(isinstance(item, str) for item in ids)
-             and len(set(ids)) == len(ids) and set(ids) == set(EXPECTED))
+    valid = (len(ids) == len(expected) and all(isinstance(item, str) for item in ids)
+             and len(set(ids)) == len(ids) and set(ids) == set(expected))
     checks = {key: valid and any(row.get('id') == key and row.get('verdict') == value
                                 for row in rows if isinstance(row, dict))
-              for key, value in EXPECTED.items()}
+              for key, value in expected.items()}
     return {'format_valid': valid, 'checks': checks, 'passed': sum(checks.values()),
-            'total': len(EXPECTED), 'scope': 'verdicts only; rationale and citations require review'}
+            'total': len(expected), 'scope': 'verdicts only; rationale and citations require review'}
 
 
 def prepare(out):
@@ -189,7 +189,9 @@ def execute(out):
                     parsed = json.loads(content)
                     grade = score(parsed, plan.get('acceptance', EXPECTED))
                 except (ValueError, TypeError):
-                    grade = {'format_valid': False, 'passed': 0, 'total': 5}
+                    expected = plan.get('acceptance', EXPECTED)
+                    grade = ({'format_valid': False, 'passed': 0, 'total': len(expected)} if expected
+                             else {'format_valid': False, 'scope': 'Open-ended review; no automatic correctness grade'})
                 report['requests'].append({'arm': arm, 'wall_seconds': time.monotonic()-t,
                                            'finish_reason': response['choices'][0].get('finish_reason'),
                                            'usage': response.get('usage'), 'grade': grade})
