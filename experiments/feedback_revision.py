@@ -145,3 +145,5 @@ if __name__ == '__main__':
         destination = args.output if args.stage == 'baseline' else args.output/'repair-checks.local.json'
         save(destination, result)
         print(json.dumps(result if args.stage == 'check' else {'baseline_recorded': True}))
+        if args.stage == 'check':
+            raise SystemExit(0 if result['passed'] else 2)

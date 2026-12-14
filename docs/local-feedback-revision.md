@@ -69,3 +69,10 @@ The private run keeps prompts, outputs, source config and detailed evidence in
 ignored local storage. The original configs remain unchanged. This result
 supports retaining executable acceptance checks; it does not qualify the local
 reviewer or establish that this approach fails on every model or task.
+
+After the frozen run, a negative CLI control exposed that a rejected candidate
+still returned process exit zero even though its JSON correctly said
+`passed: false`. The checker now returns exit two for rejection and still saves
+the failure report. The new integration test failed before this correction and
+passed afterward. This administrative correction did not change the model
+response, turn the rejected repair into a pass, or trigger another model call.

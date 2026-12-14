@@ -1,5 +1,10 @@
 """Calibrate the actual renderer checker against valid repairs and wrong targets."""
 import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 from experiments.feedback_revision import check_candidate, render_cases
 
@@ -41,6 +46,21 @@ class FeedbackChecks(unittest.TestCase):
         for body in ("{% for n in range(5) %}x{% endfor %}", '{unknown()}', "{'x' * 999999}"):
             with self.subTest(body=body), self.assertRaises(ValueError):
                 render_cases(body, VALUES)
+
+    def test_failed_candidate_cli_returns_failure_and_preserves_report(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            source = root/'fixture.cfg'
+            variables = '\n'.join('variable_'+key+': '+str(value) for key, value in VALUES.items())
+            source.write_text('[gcode_macro PRINT_TEST_CUBE]\n'+variables+'\ngcode:\n    RESPOND MSG=fixture\n'
+                              '[gcode_macro _PRINT_CUBE_START]\ngcode:\n'
+                              +'\n'.join('    '+line for line in ORIGINAL.splitlines()), encoding='utf-8')
+            response = {'choices': [{'message': {'content': json.dumps({'repaired_gcode': '{broken'})}}]}
+            (root/'revision-raw.local.json').write_text(json.dumps(response), encoding='utf-8')
+            done = subprocess.run([sys.executable, str(Path(__file__).with_name('feedback_revision.py')),
+                                   'check', str(source), str(root)], capture_output=True, text=True, timeout=10)
+            self.assertNotEqual(done.returncode, 0)
+            self.assertFalse(json.loads((root/'repair-checks.local.json').read_text())['passed'])
 
 
 if __name__ == '__main__':
