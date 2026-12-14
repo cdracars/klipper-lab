@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{font-family:var(--font-sans);color:var(--foreground)}
+body{margin:0} .scroll{overflow-x:auto} table{border-collapse:separate;border-spacing:0 5px;width:100%;font-size:14px;line-height:1.4}
+th{text-align:left;font-weight:600;padding:8px} th:first-child{width:48%}
+td{padding:10px 8px} td:not(:first-child){text-align:center;border-radius:var(--radius);font-weight:500}
+.good{background:color-mix(in srgb,var(--success) 17%,transparent)}
+.bad{background:color-mix(in srgb,var(--destructive) 14%,transparent)}
+.partial{background:color-mix(in srgb,var(--warning) 20%,transparent)}
+p{font-size:12px;line-height:1.5;color:var(--muted-foreground);margin:12px 0 0}
+</style></head><body>
+<div class="scroll"><table aria-label="Verified findings on one Klipper macro excerpt">
+<thead><tr><th>Verified check</th><th>Local Qwen 4B</th><th>Hosted Sol</th></tr></thead>
+<tbody>
+<tr><td>Finds the missing ABS chamber target</td><td class="partial">Partial finding</td><td class="good">Correct</td></tr>
+<tr><td>Repair preserves the configured target</td><td class="bad">No</td><td class="good">Yes</td></tr>
+<tr><td>Finds the unsupported-material path</td><td class="bad">Missed</td><td class="good">Correct</td></tr>
+<tr><td>Avoids false macro-variable claims</td><td class="bad">No</td><td class="good">Yes</td></tr>
+</tbody></table></div>
+<p>One exposed case, checked independently with a parser and sandboxed renderer. Sol's described repairs passed all five offline predicates. Hosted and local generation controls differed; no speed or cost comparison was made.</p>
+</body></html>
