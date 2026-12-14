@@ -1,0 +1,146 @@
+{
+  "id": "2026-12-14-klipper-review-pilot",
+  "status": "completed_local_inference_with_failed_review_checks",
+  "requests": [
+    {
+      "arm": "baseline",
+      "wall_seconds": 103.41221820004284,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 1357,
+        "total_tokens": 1394,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "grade": {
+        "format_valid": false,
+        "checks": {
+          "original": false,
+          "combined": false,
+          "nominal": false,
+          "jam": false,
+          "hardware": false
+        },
+        "passed": 0,
+        "total": 5,
+        "scope": "verdicts only; rationale and citations require review"
+      }
+    },
+    {
+      "arm": "evidence",
+      "wall_seconds": 196.67488569999114,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 261,
+        "prompt_tokens": 1644,
+        "total_tokens": 1905,
+        "prompt_tokens_details": {
+          "cached_tokens": 87
+        }
+      },
+      "grade": {
+        "format_valid": true,
+        "checks": {
+          "original": false,
+          "combined": false,
+          "nominal": true,
+          "jam": true,
+          "hardware": true
+        },
+        "passed": 3,
+        "total": 5,
+        "scope": "verdicts only; rationale and citations require review"
+      }
+    }
+  ],
+  "wall_seconds": 306.13437250000425,
+  "cleanup": {
+    "total": 2,
+    "active": 0,
+    "terminated": 0,
+    "CPU_seconds": 561.765625
+  },
+  "preflight_memory": {
+    "available_ram": 15428767744,
+    "available_commit": 20936720384
+  },
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "weight_sha256": "85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+  "source_revisions": {
+    "klipper_lab": "4440d1193f749144b108007608be0f196f167c3e",
+    "index": "04fd6f49a6831729cd40939ffd7e6ba51c5dfdfe",
+    "nanite": "4edf4e5e216031fc18beb1e9eab5e109e44edb6d",
+    "veil": "75a697c5c4ed7a46bd30ba838ddf38186d2b482f"
+  },
+  "nanite_cli": {
+    "commands": 3,
+    "all_exit_zero": true,
+    "recalls_confirmed": true
+  },
+  "manual_review": {
+    "baseline": "Only original answered as a bare object; original verdict correct, rationale does not explain the callee boundary. Missing four cases and required wrapper.",
+    "evidence": "All five answered. Original and combined verdicts reversed; their explanations contradict the supplied macro-evaluation semantics. Nominal, jam and missing-hardware verdicts supported. E1 not cited."
+  },
+  "limits": [
+    "Exploratory exposed five-case development set, one source family, synthetic mutation.",
+    "Strict baseline score0 is an output-contract failure, not five demonstrated knowledge errors.",
+    "Evidence and instruction changed together; no isolated Veil effect measured.",
+    "No firmware execution, training or physical printer qualification."
+  ],
+  "private_artifacts": [
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\baseline-raw.local.json",
+      "sha256": "4a6ab0d413fb8223f82513b6cda5824d34d87f5861ffeb5e62fd363051713405"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\catalog-freshness.local.json",
+      "sha256": "d3b7fe74d31a18c12738e3e3cac250a7eb9f8138f7bba0acc9755482a66d40d5"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\evidence-raw.local.json",
+      "sha256": "4ad194d4ec048a004f98065e6d5ce020a949faf9bbaf4cc17ecd8cdc6ba70204"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\lab-traces.json",
+      "sha256": "201d7bc067422fcaac7d88c9baecec354b02378bf86360deae02740f18956706"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\nanite-ack-1.json",
+      "sha256": "e09557cc6e9db599c72f7fb2549e3a0fc37a0b448d3f62138949a7ecefb64465"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\nanite-events.local.json",
+      "sha256": "44433c8b38a641ec7f76e042a14cbfef814000be3b00a8bcc8d8daf12440f30a"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\nanite-results.local.json",
+      "sha256": "d5680a11c5c46f8144ac8fb8c2482eec372f9a3d1f75c46fca5509fffa1c4c17"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\native-observation.local.json",
+      "sha256": "2c2710d9d6da1b4d4615a28447800e49127fa42545371b681265ac2085657f01"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\plan.json",
+      "sha256": "2cae75f2debedb13b46d98975c7e2627b3387a6ea649a1923b025b6db3ad8027"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\prompts.local.json",
+      "sha256": "9ad76e6584ad6204f841c08ec5919686b0795afb2c54de8d6bbfc5ccaea97309"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\result.local.json",
+      "sha256": "4e1a3ccd9fc20360907f8bffa44a136bcc8597e7ae943c36a6805bfe5bc3ee49"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\server.log",
+      "sha256": "14214d920a265a2c0b7dec26799034c59921e1ea5a9d4fa42986f9c69a3cb031"
+    },
+    {
+      "path": "C:\\Users\\cdrac\\code\\klipper-lab\\runs\\2026-12-14-klipper-review-pilot-r2\\sources.local.json",
+      "sha256": "b10b23cfdd770611eb66b876ecfdca71801552b5c67a76b215858794d7b20e88"
+    }
+  ]
+}

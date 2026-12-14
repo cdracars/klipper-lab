@@ -1,0 +1,31 @@
+{
+  "status": "pending_backfill",
+  "origin_project": "klipper-lab experiment/local-review-pilot",
+  "recorded_at": "2026-12-14",
+  "task": "Klipper macro review with local model",
+  "model": {
+    "name": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "quantization": "Q4_K_M",
+    "weight_sha256": "85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9"
+  },
+  "outcome": "mixed: transport completed, baseline output contract failed, evidence arm3of5 verdicts correct",
+  "acceptance_checks": [
+    "See docs/local-review-pilot.md and docs/local-review-pilot-results.json"
+  ],
+  "evidence": [
+    {
+      "original_path_or_url": "C:\\Users\\cdrac\\code\\klipper-lab\\docs\\local-review-pilot-results.json",
+      "sha256": "d4a956becbe7989f67b3c5e099d5e5c7b767adf0be5ca3742cb873cfe902e2dc",
+      "reuse_terms": "owner-authored summary; raw source and model streams remain local"
+    }
+  ],
+  "limitations": [
+    "Exploratory exposed five-case development set, one source family, synthetic mutation.",
+    "Strict baseline score0 is an output-contract failure, not five demonstrated knowledge errors.",
+    "Evidence and instruction changed together; no isolated Veil effect measured.",
+    "No firmware execution, training or physical printer qualification."
+  ],
+  "decision_and_remaining_question": "Do not qualify Qwen3 4B as a Klipper reviewer. Test user-supplied config next with independent executable checks.",
+  "catalog_followup": "Model-testing-ground has extensive unrelated working-tree changes. Preserve them; reconcile this scoped handoff into sources/experiments, MODEL-GUIDE and NEXT separately."
+}
