@@ -13,10 +13,11 @@ def linux(path):
     return '/mnt/c/' + path[3:]
 
 
-def record(initial, final):
+def record(initial, final, receipt=None):
     initial, final = Path(initial).resolve(), Path(final).resolve()
     events = []
-    for ordinal, folder in enumerate((initial, final), 1):
+    folders = (final,) if receipt else (initial, final)
+    for ordinal, folder in enumerate(folders, 1):
         result = json.loads((folder/'result.local.json').read_text(encoding='utf-8'))
         events.append({'stream': 'klipper-pilot', 'id': folder.name,
                        'kind': 'assert', 'key': ['klipper-pilot', folder.name, 'outcome'],
@@ -30,7 +31,7 @@ def record(initial, final):
     source.write_text(json.dumps(events, indent=2)+'\n', encoding='utf-8')
     base = ['wsl.exe', '-d', 'Ubuntu-26.04', '--cd', '/mnt/c/Users/cdrac/code/nanite',
             '--exec', 'python3', '-B', '-m', 'nanite_memory', '--workspace', linux(initial/'nanite-store')]
-    commands = [base+['ingest', linux(source), '--receipt', linux(initial/'nanite-ack-0.json'),
+    commands = [base+['ingest', linux(source), '--receipt', linux(receipt or initial/'nanite-ack-0.json'),
                      '--ack-out', linux(final/'nanite-ack-1.json')]]
     for event in events:
         commands.append(base+['answer', '--key', json.dumps(event['key']),
@@ -43,7 +44,7 @@ def record(initial, final):
         if done.returncode:
             break
     (final/'nanite-results.local.json').write_text(json.dumps(results, indent=2)+'\n', encoding='utf-8')
-    ok = len(results) == 3 and all(row['returncode'] == 0 for row in results)
+    ok = len(results) == len(folders)+1 and all(row['returncode'] == 0 for row in results)
     if ok:
         ok = all(json.loads(row['stdout']).get('status') == 'confirmed' for row in results[1:])
     print(json.dumps({'nanite_ingest_and_recall': ok, 'commands': len(results)}))
@@ -54,5 +55,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('initial')
     parser.add_argument('final')
+    parser.add_argument('--receipt', type=Path, help='Append only FINAL using the current external receipt')
     args = parser.parse_args()
-    sys.exit(record(args.initial, args.final))
+    sys.exit(record(args.initial, args.final, args.receipt))

@@ -21,6 +21,11 @@ class VerdictChecks(unittest.TestCase):
                 self.assertEqual(score({'results': rows})['passed'], 0)
         self.assertEqual(score(None)['passed'], 0)
 
+    def test_open_review_does_not_report_a_correctness_score(self):
+        result = score({'findings': []}, {})
+        self.assertTrue(result['format_valid'])
+        self.assertNotIn('passed', result)
+
 
 if __name__ == '__main__':
     unittest.main()

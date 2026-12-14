@@ -40,7 +40,10 @@ def save(path, value):
     Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
-def score(answer):
+def score(answer, expected=None):
+    expected = EXPECTED if expected is None else expected
+    if not expected:
+        return {'format_valid': isinstance(answer, dict), 'scope': 'Open-ended review; no automatic correctness grade'}
     rows = answer.get('results', []) if isinstance(answer, dict) else []
     if not isinstance(rows, list):
         return {'format_valid': False, 'passed': 0, 'total': len(EXPECTED)}
@@ -123,6 +126,10 @@ def prepare(out):
 
 
 def execute(out):
+    if (out/'result.local.json').exists():
+        raise FileExistsError('Attempt already has a result; preserve it and prepare a new attempt')
+    with (out/'execution-claim.json').open('x', encoding='utf-8') as claim:
+        json.dump({'attempt': out.name}, claim)
     plan = json.loads((out/'plan.json').read_text(encoding='utf-8'))
     for path, digest in plan['pins'].items():
         if sha(path) != digest:
@@ -167,6 +174,7 @@ def execute(out):
                     time.sleep(.3)
             report['properties'] = json.loads(transport.request(ENDPOINT, '/props', None, 5))
             prompts = json.loads((out/'prompts.local.json').read_text(encoding='utf-8'))
+            report['status'] = 'running'
             for arm in plan['arms']:
                 if job.available_ram() < 6*1024**3 or time.monotonic()-started > 800:
                     raise RuntimeError('Resource/time reserve reached')
@@ -179,7 +187,7 @@ def execute(out):
                 content = response['choices'][0]['message']['content']
                 try:
                     parsed = json.loads(content)
-                    grade = score(parsed)
+                    grade = score(parsed, plan.get('acceptance', EXPECTED))
                 except (ValueError, TypeError):
                     grade = {'format_valid': False, 'passed': 0, 'total': 5}
                 report['requests'].append({'arm': arm, 'wall_seconds': time.monotonic()-t,
