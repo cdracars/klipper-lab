@@ -17,3 +17,11 @@ python3 -m unittest -v
 ```
 
 A simulated jam produces a valid trace and exits 2. A completed run exits 0.
+
+## Inspect a Printer Evidence report
+
+```sh
+python3 bench.py --evidence /path/to/printer-diagnostics.json --json
+```
+
+Lab reads the report locally and adds finding counts and types to its output. The existing simulation still uses the fictional profile and does not interpret configuration, diagnose the printer, test a repair, or validate hardware safety. The report is not modified or sent anywhere. Keep private reports outside this repository.
