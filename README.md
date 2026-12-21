@@ -25,3 +25,5 @@ python3 bench.py --evidence /path/to/printer-diagnostics.json --json
 ```
 
 Lab reads the report locally and adds finding counts and types to its output. The existing simulation still uses the fictional profile and does not interpret configuration, diagnose the printer, test a repair, or validate hardware safety. The report is not modified or sent anywhere. Keep private reports outside this repository.
+
+Sensor fixtures can model an intermittent miss with `python bench.py --sensor-attempts timeout,detected --json`. Supply one to ten `timeout` or `detected` outcomes; the list also sets the attempt limit. These are fictional inputs, not observations or physical safety validation.

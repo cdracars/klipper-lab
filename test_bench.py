@@ -24,6 +24,24 @@ class BenchTests(unittest.TestCase):
         self.assertNotIn("load.complete", names)
         self.assertEqual(result["reason"], "sensor_not_triggered")
 
+    def test_intermittent_sensor_miss_recovers(self):
+        result = run(sensor_attempts=[False, True])
+        names = [event["type"] for event in result["events"]]
+        self.assertEqual(result["outcome"], "complete")
+        self.assertLess(names.index("sensor.timeout"), names.index("load.retry"))
+        self.assertLess(names.index("sensor.detected"), names.index("load.complete"))
+        self.assertEqual(result, run(sensor_attempts=[False, True]))
+
+    def test_bounded_attempts_and_invalid_fixtures(self):
+        result = run(sensor_attempts=[False, False, False], max_attempts=3)
+        self.assertEqual(result["outcome"], "paused")
+        self.assertEqual(sum(e["type"] == "load.retry" for e in result["events"]), 2)
+        for kwargs in ({"max_attempts": 0}, {"max_attempts": True},
+                       {"sensor_attempts": [False]}, {"sensor_attempts": [0, True]},
+                       {"jam": True, "sensor_attempts": [False, False]}):
+            with self.assertRaises(ValueError):
+                run(**kwargs)
+
     def test_replay_is_deterministic(self):
         self.assertEqual(run(jam=True), run(jam=True))
 
